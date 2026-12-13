@@ -8,11 +8,15 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run tests",
     "check": "npm test && npm run build",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "tutor": "npm run build && node bridge/start.ts"
   },
   "dependencies": {
     "@fontsource-variable/nunito-sans": "^5.3.1",
+    "@napi-rs/keyring": "^2.1.2",
     "@react-three/fiber": "^9.8.2",
+    "eventsource-parser": "^3.1.1",
+    "jose": "^6.3.1",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

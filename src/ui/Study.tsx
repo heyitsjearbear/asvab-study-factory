@@ -185,7 +185,7 @@ function Summary({ state, send }: StudyProps) {
     </>
   )
 }
-export default function Study({ state, send }: StudyProps) {
+export default function Study({ state, send, children }: StudyProps & { children?: React.ReactNode }) {
   const session = state.session!
   const { phase, mission } = session
   const question = questions.find((q) => q.id === session.questionId)
@@ -308,6 +308,7 @@ export default function Study({ state, send }: StudyProps) {
         </>
       )}
       {phase === 'summary' && <Summary state={state} send={send} />}
+      {children}
       {inSet && (
         <button className="plain" onClick={() => send({ type: 'end' })}>
           <X />

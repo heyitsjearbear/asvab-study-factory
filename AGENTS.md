@@ -13,3 +13,7 @@ Use bounded commands and tests. Change approach after a failed attempt, reassess
 ## Public GitHub repository
 
 Keep `main` stable. Use focused feature branches for substantial work and descriptive commits and tags for verified milestones. Before each authorized push, review the exact files and reachable history for secrets, private instructions, personal paths, real study data and unapproved assets. Keep snapshots, personal preferences, personal references, credentials and browser state outside version control. Verify the approved personal account and repository ownership. Publish only approved, sanitized and verified work. Never force-push.
+
+## Phase 1.5 provider boundaries
+
+Use only the authorized personal local SIWC flow in the optional loopback bridge. Keep the default app local. Preserve OS-protected credentials outside the repository, browser pairing, origin checks, separate plan permission and explicit credit safeguards. Never log OAuth URLs, tokens, headers, profile state or private requests. Never use a coding session or payment fallback. Use simulated providers in automated tests. Live requests require owner authorization, verified credit controls and synthetic inputs only. Require a completed stream and validated proposal. Keep tutoring outside unanswered assessments and all learning writes. See [Phase 1.5 evidence](docs/PHASE_1_5.md) before changing provider behavior.

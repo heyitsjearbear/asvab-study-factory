@@ -1,0 +1,73 @@
+# Phase 1.5 · ChatGPT Plus feasibility
+
+**December 12, 2026 · Suitable with documented limitations.** The personal, locally hosted Factory used the owner's existing ChatGPT Plus plan for seven validated synthetic tutoring responses. Two appeared inside the actual Chrome study workflow. No API key, purchase, billing change, server deployment or external chat handoff was necessary. The preview, shared allowance and manual credit check limit unattended use. This is a feasibility decision, not approval for real study data or daily use.
+
+[Launch instructions](../README.md#optional-chatgpt-tutor--local-feasibility-branch) · [Architecture decision](ARCHITECTURE.md#adr-15--direct-chatgpt-plan-access-from-a-local-bridge) · [Roadmap](ROADMAP.md)
+
+## Official route checked on December 12
+
+- [Sign in with ChatGPT](https://developers.openai.com/siwc), [local client overview](https://developers.openai.com/siwc/token-sharing-open-source) and [OpenAI cookbook](https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt) distinguish website identity from plan inference. OpenAI includes personal projects running locally. The GitHub plugin confirmed the signed-in personal user owns and administers the public repository. The project has no selected software license, so open-source distribution eligibility is **unestablished**. This experiment qualifies on the personal local basis. It required dynamic registration during consent and no separate partner approval. A hosted, commercial or redistributed product needs a new review.
+- [Registration](https://developers.openai.com/siwc/token-sharing-open-source/sign-in), [session management](https://developers.openai.com/siwc/token-sharing-open-source/profiles-and-sessions), [token reference](https://developers.openai.com/siwc/token-sharing-open-source/token-reference) and [UX guidance](https://developers.openai.com/siwc/ui-ux-guidelines) support a browser consent screen with a local 127.0.0.1 callback, PKCE S256, fresh state and nonce, persistent host identifier and issued per-registration client ID. The bridge validates signature, issuer, audience, expiry, nonce and returning identity. It requires the granted resource.invoke and chatgpt.tokens.use.direct scopes. The documented access lifetime is one hour. Renewable sessions rotate with a 30-day refresh window. A valid stored session avoids daily authentication. There is no immediate remote-disconnect notification.
+- [Models and inference](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference), [preview constraints](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) and [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) informed the request. Use the authorized catalog at GET /v1/models and direct POST /v1/responses with bearer OAuth, array input, instructions, stream enabled, storage disabled and strict JSON Schema in text.format. This exact shape worked on one model. No HTTP conversation continuation, system item, token cap, temperature, metadata, tool calls or other unsupported options. The preview permits some model-dependent image and file inputs and selected tools. Audio, video, hosted connectors and code execution were unnecessary and excluded. Plain-text teaching content inside a JSON object was the only format tested.
+- [Errors and recovery](https://developers.openai.com/siwc/token-sharing-open-source/errors-and-recovery) and the [SIWC terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) require careful scope, consent and user control. No proxy service, credential sharing, use by others, limit bypass, billing fallback or background inference. The sign-in panel describes local retention and what leaves the computer. No independent legal or distribution review was performed.
+
+## Live verification
+
+The owner completed OpenAI sign-in in Chrome. The app verified identity and plan access, then listed nine visible choices in server order. **GPT-6.3-Astra, GPT-6.2-Sol, GPT-6.2-Astra, GPT-6.1 Terra, GPT-6.1-Sol, GPT-6-Astra, GPT-6-Sol, GPT-6-Luna and GPT-5.6-Luna**. Only GPT-6.1-Sol was exercised. Availability may change. An app restart restored the encrypted registration, model access and the original saved synthetic answer without another sign-in.
+
+The first Chrome request ended with an interruption message. A second diagnostic request received HTTP 200 and a completed SSE stream without a Content-Type header, which the original check rejected. The fix requests SSE, tolerates an absent MIME header and rejects a conflicting one. It still requires matching streamed text and a successful response.completed terminal object. The app never counted either preliminary attempt as accepted feedback. The next seven requests all passed. The first five ran through the same bridge provider directly with synthetic inputs and the authorized session. The last two ran end to end in Chrome, in the existing Ohm’s law repair lesson. No raw responses, account labels, credentials or request identifiers are included here.
+
+| Scenario and item | Result and observed behavior | Request bytes | First delta ms | Total ms | Deltas | Reported tokens |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D · Electronics Information | Pass. With only 2 A as the choice, withheld a cause, explained 12 ÷ 4 and asked how the learner got 2 A. | 1557 | 1738 | 3210 | 83 | 389 |
+| A · Mathematics Knowledge | Pass. Explained why 1/7 becomes 2/14 and why the sum is 5/14. | 1521 | 1878 | 4903 | 164 | 472 |
+| C · General Science | Pass. Recognized the correct density formula and isolated the 14 ÷ 7 slip. Asked for the inverse multiplication check. | 1748 | 1378 | 2863 | 81 | 442 |
+| B · Mechanical Comprehension | Pass. Explained equal tooth travel and four driver turns for two driven turns. Recommended rule review. | 1874 | 1670 | 4101 | 134 | 511 |
+| G · Arithmetic Reasoning | Pass. After a synthetic retention miss and investigation, suggested a unit mix-up and converted 21 feet to 7 yards. The separate local test preserved supported mastery. | 1719 | 1526 | 3469 | 108 | 445 |
+| B/E · Guided repair in Chrome | Pass. Used the learner's stated incorrect rule, derived current from voltage and resistance, then posed a new resistance example. | 2091 | 2043 | 5238 | 153 | 578 |
+| E · Chrome follow-up | Pass. Recognized the corrected 2 A on the changed example, switched to the requested water analogy and asked for recall. | 2746 | 1817 | 4823 | 154 | 741 |
+| F · Independent retest | Pass locally. Two distinct fresh checks, no tutor or worked hints between them, no automatic mastery. Approval required. | 0 | — | — | — | — |
+
+Measurements cover UTF-8 serialized request bodies and provider elapsed time through validation. The median was 1,738 ms to first text and 4,101 ms to completion. The seven accepted requests reported 3,578 total tokens. The two preliminary requests may also have consumed allowance. Nine live inference submissions in all, with no automated retries. Counts exclude authentication and catalog requests. No remaining quota, dollar rate, daily capacity or guarantee of accuracy can be inferred. Context is one graded item, key, explanation, mode, applicable self-report or prior retention miss, optional lesson, up to 400 characters of learner input and one validated previous suggestion. No whole session, repository, history or real study records. The UI streams **progress counts** and releases instructional prose only after validation. Soundscape opened during a live follow-up. No sustained frame-rate or physical listening measurement was repeated.
+
+## Cost and operational limits
+
+[OpenAI's app usage guidance](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites) describes shared Work and Codex usage, a Plus five-hour allowance shared across apps and a weekly app cap. The personal Plus settings showed Factory plan use enabled, app credit access disabled and automatic reload disabled before testing. No billing preferences were changed. The app has no paid fallback or purchase mechanism. A separate billing-ledger audit was not performed.
+
+At [Manage usage](https://chatgpt.com/settings/usage), verify app credit access is off or save a Factory cap below 100% before enabling tutoring. A 100% cap plus credit permission can allow spending, and automatic purchases can incur charges. The bridge cannot detect later changes. The confirmation is per server run and active account. Limits pause tutoring and require an explicit check before resumption. Do not reconnect to bypass a limit. Cancellation or interruption may still consume usage.
+
+## Acceptance matrix
+
+| Requirement | Status | Evidence or boundary |
+| --- | --- | --- |
+| Supported route | Pass | Official personal local-client flow and Responses endpoint. |
+| Application eligibility | Pass | Free local personal use, dynamic registration completed. Public licensing and commercial eligibility excluded. |
+| Account authentication | Pass | Owner sign-in, verified ID and persisted access across restart. |
+| ChatGPT plan usage authorization | Pass | Required granted scopes, Plus settings, model list and inference. |
+| Actual completed inference | Pass | Seven accepted terminal streams after the header fix. |
+| Existing study interface | Pass | Chrome repair and follow-up, single answer record, no app switching for instruction. |
+| Representative tutoring accuracy | Pass | Manual review of five subjects and A–G above. No general benchmark. |
+| Structured response validation | Pass | Live strict schema, local concept, grade, diagnosis and next-step checks. Invalid, contradictory and partial fixtures rejected. |
+| Local learning integrity | Pass | Immutable submission, correction, independent retests, stale tabs, delayed checks and explicit approval workflows passed. |
+| Responsiveness | Pass | 2.86–5.24 s across seven samples. Working controls during live inference. No broad device guarantee. |
+| Context efficiency | Pass | 1,521–2,746 bytes per accepted request. Explicit asks only. |
+| Graceful failure | Pass | One real interrupted result preserved the grade. Simulated failures, cancellation, disconnect and offline continuation below. |
+| No mandatory API billing | Pass | Direct OAuth only. No API key or separately billed service. |
+| No silent additional charges | Pass | Verified protective switches for this run and no app billing actions. Future settings cannot be guaranteed. |
+| Secure credential handling | Pass | OS-protected encrypted vault, paired browser and scoped routes. Tested boundary behavior, no independent penetration audit. |
+| Phase 1 preserved | Pass | Stable tag unchanged, all 12 existing workflows passed. No changes to engine, bank, storage, room or sound. |
+| No Learning OS access | Pass | Only the existing synthetic bank and generated test inputs were used. |
+| No real progress imported | Pass | Isolated 5174 origin. No import or sync. |
+| Live expiry, revocation, refusal, limit exhaustion, model removal, account switching | Not tested | Simulated where safe. No forced expiry, deliberate plan depletion, second real account or revocation of the working session. |
+| Other eight models, multi-day stability and broad platform coverage | Not tested | One personal account, one model, macOS and Chromium. |
+
+## Verification and security review
+
+- Final sequential `npm run check` passed 95 tests across 11 files, strict TypeScript and the production build. `npm run e2e` passed 13 Chromium workflows in about 1.1 minutes. Twelve cover the baseline. The extra workflow uses a real local HTTP listener and synthetic account, catalog and model streams. It verifies initial state, consent return simulation, model selection, explicit cost gate, no automatic grading call, cancellation propagation, invalid reply, follow-up, usage limit, disconnect, reload and offline continuation. No automated tests require a live account. An early popup fixture navigated to an OpenAI security screen with a placeholder path. The final test drives a local simulated callback directly. Software-rendered canvas startup and a loaded desktop also caused timeouts. The final runner keeps one worker, no retries, a 12-second assertion budget and a five-minute overall bound. The existing large Three bundle warning remains.
+- Synthetic tests cover signed identity errors, wrong state, nonce, issuer, audience and subject, consent denial, cancellation, scope denial, account isolation, token rotation, refresh failure, reconnection and unconfirmed revocation. Admission errors, unsupported models, missing terminal events, partial streams and limit failures are simulated. The bridge rejects unpaired and cross-origin callers, invalid requests and unlisted models. Synthetic screenshots contain no live auth data. [Connection wide](qa-evidence/phase-1-5/connect-wide.jpg) · [Connection narrow](qa-evidence/phase-1-5/connect-narrow.jpg) · [Simulated feedback wide](qa-evidence/phase-1-5/simulated-wide.jpg) · [Simulated follow-up narrow](qa-evidence/phase-1-5/simulated-narrow.jpg). Reviewed at 1440×900 and 390×844 without horizontal overflow. The narrow room remains below the fold. Live Chrome showed a canvas and no horizontal overflow at 1920 px.
+- The app stores no OpenAI token in React, browser application storage, logs or Git. Local browser pairing is separate from the OAuth grant. Keychain protects a random encryption key and the AES-GCM file is owner-only. Reconnection metadata survives disconnect. A trusted OS and browser are essential. Keep diagnostics, browser traces and auth URLs private. Free text is bounded, not automatically anonymized. Never enter private material. Model text can still be wrong even when structurally valid.
+- Three development agents handled independent eligibility research, OAuth/vault with tests, and the synthetic proposal contract with tests. The primary session handled integration, server, UI, cost verification, browser testing and acceptance. Agents inherited the available model and effort. No separate tier selection was used and no agents run inside the app.
+
+## Decision and stop
+
+Retain the direct optional local bridge for owner review. If access is unavailable, local study remains complete for the synthetic bank. Optional external ChatGPT would require switching and manually moving context, with weaker continuity. Neither an external relay nor an alternative model was introduced. Seek a separate decision before changing strategy. Keep the spike on its local branch without merging or publishing. No later phase or real-data work is authorized by this report.

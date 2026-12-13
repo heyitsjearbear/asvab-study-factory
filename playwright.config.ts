@@ -3,7 +3,8 @@ const baseURL = 'http://127.0.0.1:4173'
 export default defineConfig({
   testDir: './e2e',
   timeout: 30000,
-  globalTimeout: 120000,
+  globalTimeout: 300000,
+  expect: { timeout: 12000 },
   retries: 0,
   workers: 1,
   use: {

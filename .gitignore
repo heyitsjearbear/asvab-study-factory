@@ -21,3 +21,7 @@ playwright-report/
 *.sqlite3
 *.pem
 *.key
+/.asvab-study-factory/
+*.enc
+*.har
+*.trace

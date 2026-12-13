@@ -6,10 +6,11 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "strict": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client", "node"],
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "tests", "e2e", "*.ts"]
+  "include": ["src", "bridge", "tests", "e2e", "*.ts"]
 }

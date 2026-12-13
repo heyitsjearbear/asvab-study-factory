@@ -1,3 +1,5 @@
+import { ConnectionPanel, Tutor } from './ui/Tutor'
+import { base, useConnection } from './ui/connection'
 import { createRoot } from 'react-dom/client'
 import { useEffect, useState, useRef } from 'react'
 import { Volume2, VolumeX, House, BookOpen, ChartNoAxesColumn, FlaskConical, Settings as Gear } from 'lucide-react'
@@ -14,7 +16,7 @@ import { Modal, Settings, Progress, Missions } from './ui/Dialogs'
 import { Soundscape } from './audio/sound'
 import { AudioControls, readAudio, saveAudio, defaultAudio } from './ui/Audio'
 
-type Dialog = 'Soundscape' | 'Choose mission' | 'Progress' | 'Settings'
+type Dialog = 'Connect ChatGPT' | 'Soundscape' | 'Choose mission' | 'Progress' | 'Settings'
 type Preferences = Extract<Command, { type: 'preferences' }>
 const defaultMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 function cosmetic(key: string, fallback: string) {
@@ -32,8 +34,11 @@ function saveCosmetic(key: string, value: string) {
   }
 }
 function App() {
+  const connection = useConnection()
+  const connect = () => show('Connect ChatGPT')
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [modal, show] = useState<Dialog>()
+  useEffect(() => { if (connection.welcome) connect() }, [connection.welcome])
   const [override, setOverride] = useState<string>()
   const [shirt, setShirt] = useState(() => cosmetic('demo-shirt', '#a28aff'))
   const [reduced, setReduced] = useState(() => cosmetic('demo-motion', String(defaultMotion)) === 'true')
@@ -147,10 +152,10 @@ function App() {
           </button>
         </nav>
         <div className="tools">
-          <span>
-            <FlaskConical />
-            Synthetic demo
-          </span>
+          {base ? <button className="connect" onClick={connect}>
+            <FlaskConical /> Synthetic · {connection.status.limited ? 'Limit' :
+              connection.status.confirmed ? 'ChatGPT on' : connection.active?.signedIn ? 'Connected' : 'Connect ChatGPT'}
+          </button> : <span><FlaskConical /> Synthetic demo</span>}
           <button className="icon" aria-label="Soundscape" onClick={() => show('Soundscape')}>
             {audio.enabled.master && audio.volumes.master ? <Volume2 /> : <VolumeX />}
           </button>
@@ -167,13 +172,17 @@ function App() {
       <main className={studying ? 'active' : ''}>
         <RoomView ambient={(cue) => sound.ambient(cue)} {...{ state, shirt, reducedMotion: reduced }} />
         {studying ? (
-          <Study key={session.id + session.phase + session.questionId} {...{ state, send }} />
+          <Study key={session.id + session.phase + session.questionId} {...{ state, send }}>
+            <Tutor key={JSON.stringify([connection.active?.id, connection.model?.slug, connection.status.confirmed])}
+              state={state} connection={connection} open={connect} />
+          </Study>
         ) : (
           <Mission key={dashboardKey} saving={!!pending} {...{ state, mission, send, choose, progress }} />
         )}
       </main>
       {modal && (
-        <Modal title={modal} close={() => show(undefined)}>
+        <Modal title={modal} close={() => { connection.greet(false); show(undefined) }}>
+          {modal === 'Connect ChatGPT' && <ConnectionPanel connection={connection} key={connection.active?.id} />}
           {modal === 'Choose mission' && (
             <Missions
               state={state}

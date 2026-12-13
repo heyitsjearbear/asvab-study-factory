@@ -1,0 +1,31 @@
+.connect {
+  border: 1px solid #cda3ff3a;
+  border-radius: 18px;
+  background: #a679fe15;
+  padding: 7px 11px;
+  color: #dbc5ff;
+  font-size: 13px;
+}
+.tutor, .accounts { display: grid; min-width: 0; gap: 12px; overflow-wrap: anywhere; }
+.study .tutor, .accounts { border-top: 1px solid var(--edge); padding-top: 15px; }
+.tutor .row { flex-wrap: wrap; font-size: 14px; }
+.tutor p { white-space: pre-line; font-size: 15px; }
+.tutor summary, .tutor a { color: #dbc5ff; font-weight: 750; }
+.tutor summary { cursor: pointer; }
+.tutor .signin { background: white; border-radius: 24px; color: black; min-height: 44px; width: 100%; }
+.tutor label.row { flex-wrap: nowrap; }
+.tutor input { flex-shrink: 0; }
+.tutor textarea, .tutor select {
+  width: 100%; min-width: 0; border-radius: 12px; border: 1px solid var(--edge);
+  padding: 10px; background: #191724; color: inherit; font: inherit; font-size: 15px;
+}
+.tutor textarea { min-height: 78px; resize: vertical; }
+.tutor select { margin-top: 6px; }
+.tutor [role=alert] { color: var(--gold); }
+@media (min-width: 731px) and (max-width: 1110px), (max-width: 470px) {
+  .connect { font-size: 11px; max-width: 110px; padding: 4px; line-height: 1.2; }
+  .connect svg { display: none; }
+}
+@media (min-width: 731px) and (max-width: 860px) {
+  header:has(.connect) nav button svg { display: none; }
+}

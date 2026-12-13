@@ -7,7 +7,7 @@ The Factory is a local-first ASVAB study environment. Its recognizable bedroom a
 | Milestone | Status and entry dependency |
 | --- | --- |
 | Phase 1 · Playable mock prototype | Complete. See the local checkpoint and closure evidence in [current state](CURRENT_STATE.md). |
-| Phase 1.5 · ChatGPT Plus integration feasibility | Next, awaiting authorization. Requires accepted Phase 1. Account eligibility, authentication and inference remain unverified. |
+| Phase 1.5 · ChatGPT Plus integration feasibility | Authorized spike completed locally. [Suitable with documented limitations](PHASE_1_5.md). Owner review pending. No merge or release. |
 | Phase 1.75 · Original Learning OS methodology parity | Awaiting authorization, a Phase 1.5 determination and an owner-supplied read-only methodology brief. Original rules outside supplied evidence remain unknown. |
 | Phase 2 · One-time real progress migration and personalized MVP | Awaiting authorization, validated methodology parity and an owner-supplied verified progress snapshot. |
 | Phase 2.5 · Real learning experience validation | Awaiting authorization and an accepted personalized MVP. Daily readiness requires evidence and owner approval. |
@@ -25,7 +25,7 @@ Acceptance requires a documented local launch, passing technical and workflow ch
 
 Determine whether the owner's existing ChatGPT Plus plan can support integrated ASVAB tutoring without a separately purchased API key or mandatory incremental operating costs. Run an isolated spike using synthetic data. Prefer official subscription integration, with a secure local authentication bridge if appropriate. The fallback is local study with external ChatGPT tutoring as needed.
 
-Reverify current official documentation when authorized. These are research leads. The account's eligibility and access remain unverified.
+Official references checked December 12, 2026. The [dated results](PHASE_1_5.md) distinguish documented support, observed access and untested cases. Recheck preview behavior before expanding use.
 
 - [Sign in with ChatGPT](https://developers.openai.com/siwc)
 - [Token sharing for open source](https://developers.openai.com/siwc/token-sharing-open-source)
