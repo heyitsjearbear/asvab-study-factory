@@ -25,7 +25,7 @@ npm run dev
 
 Open [127.0.0.1:5173](http://127.0.0.1:5173). Keep this origin and browser profile to see the same IndexedDB progress. Stop the terminal with Control-C. A WebGL2-capable browser is recommended. Packages download at install time. Study content, fonts and graphics run locally.
 
-## Optional ChatGPT tutor · local feasibility branch
+## Optional ChatGPT tutor
 
 After `npm ci`, use `npm run tutor` on macOS with Node 26 and an unlocked Keychain. It builds the same app and opens a paired default-browser tab on 127.0.0.1:5174. Use the tab it opens. A different profile or embedded browser cannot use the connection. This origin has its own synthetic progress and audio settings. Stop with Control-C. Restart the command if pairing is lost. Use `npm run dev` on 5173 for the original local-only workflow.
 

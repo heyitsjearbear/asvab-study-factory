@@ -7,7 +7,7 @@ The Factory is a local-first ASVAB study environment. Its recognizable bedroom a
 | Milestone | Status and entry dependency |
 | --- | --- |
 | Phase 1 · Playable mock prototype | Complete. See the local checkpoint and closure evidence in [current state](CURRENT_STATE.md). |
-| Phase 1.5 · ChatGPT Plus integration feasibility | Authorized spike completed locally. [Suitable with documented limitations](PHASE_1_5.md). Owner review pending. No merge or release. |
+| Phase 1.5 · ChatGPT Plus integration feasibility | Authorized spike completed locally. [Suitable with documented limitations](PHASE_1_5.md). Merged into local `main` with owner approval. No release. |
 | Phase 1.75 · Original Learning OS methodology parity | Awaiting authorization, a Phase 1.5 determination and an owner-supplied read-only methodology brief. Original rules outside supplied evidence remain unknown. |
 | Phase 2 · One-time real progress migration and personalized MVP | Awaiting authorization, validated methodology parity and an owner-supplied verified progress snapshot. |
 | Phase 2.5 · Real learning experience validation | Awaiting authorization and an accepted personalized MVP. Daily readiness requires evidence and owner approval. |

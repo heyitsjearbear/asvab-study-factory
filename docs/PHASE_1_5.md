@@ -2,7 +2,7 @@
 
 **December 12, 2026 · Suitable with documented limitations.** The personal, locally hosted Factory used the owner's existing ChatGPT Plus plan for seven validated synthetic tutoring responses. Two appeared inside the actual Chrome study workflow. No API key, purchase, billing change, server deployment or external chat handoff was necessary. The preview, shared allowance and manual credit check limit unattended use. This is a feasibility decision, not approval for real study data or daily use.
 
-[Launch instructions](../README.md#optional-chatgpt-tutor--local-feasibility-branch) · [Architecture decision](ARCHITECTURE.md#adr-15--direct-chatgpt-plan-access-from-a-local-bridge) · [Roadmap](ROADMAP.md)
+[Launch instructions](../README.md#optional-chatgpt-tutor) · [Architecture decision](ARCHITECTURE.md#adr-15--direct-chatgpt-plan-access-from-a-local-bridge) · [Roadmap](ROADMAP.md)
 
 ## Official route checked on December 12
 
@@ -70,4 +70,4 @@ At [Manage usage](https://chatgpt.com/settings/usage), verify app credit access 
 
 ## Decision and stop
 
-Retain the direct optional local bridge for owner review. If access is unavailable, local study remains complete for the synthetic bank. Optional external ChatGPT would require switching and manually moving context, with weaker continuity. Neither an external relay nor an alternative model was introduced. Seek a separate decision before changing strategy. Keep the spike on its local branch without merging or publishing. No later phase or real-data work is authorized by this report.
+The owner authorized merging the optional local bridge into local `main`. If access is unavailable, local study remains complete for the synthetic bank. Optional external ChatGPT would require switching and manually moving context, with weaker continuity. Neither an external relay nor an alternative model was introduced. Seek a separate decision before changing strategy. The feasibility checkpoint remains tagged `v0.1.0-phase1.5-feasibility`. Nothing was published. No later phase or real-data work is authorized by this report.

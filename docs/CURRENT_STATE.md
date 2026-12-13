@@ -1,10 +1,10 @@
 # Current state
 
-**December 12, 2026 · Phase 1.5 feasibility completed locally, pending owner review.** [Report and acceptance matrix](PHASE_1_5.md) · [Local tutor launch](../README.md#optional-chatgpt-tutor--local-feasibility-branch) · [Architecture](ARCHITECTURE.md). On `feature/ai-integration`, the optional local bridge demonstrated Plus plan consent, discovery and seven validated synthetic completions across five subjects, including a live guided lesson and follow-up in Chrome. Suitable with documented limitations. Recheck credit controls and enable for each server run. No merge, push, deployment, import or later phase.
+**December 12, 2026 · Phase 1.5 merged into local `main` from `feature/ai-integration`.** [Report and acceptance matrix](PHASE_1_5.md) · [Local tutor launch](../README.md#optional-chatgpt-tutor) · [Architecture](ARCHITECTURE.md). The optional local bridge at `7e57570` demonstrated Plus plan consent, discovery and seven validated synthetic completions across five subjects, including a live guided lesson and follow-up in Chrome. Suitable with documented limitations. Recheck credit controls and enable for each server run. No push, deployment, import or later phase.
 
 ## Accepted Phase 1 baseline
 
-**December 12, 2026 · Phase 1 accepted and closed.** The stable local Git checkpoint on `main` is the commit tagged `v0.1.0-phase1`. Run `git rev-parse v0.1.0-phase1^{commit}` for its full identifier.
+**December 12, 2026 · Phase 1 accepted and closed.** The original Phase 1 checkpoint remains tagged `v0.1.0-phase1`. Run `git rev-parse v0.1.0-phase1^{commit}` for its full identifier.
 
 Start with [project instructions](../AGENTS.md), then the assigned phase in the [canonical roadmap](ROADMAP.md). See [local launch instructions](../README.md#run-locally), [architecture and approved scope](ARCHITECTURE.md), [technical acceptance](ACCEPTANCE.md) and [visual, interactive and audio QA](VISUAL_QA.md) as needed.
 
@@ -27,4 +27,4 @@ Browser signals verified audio output. Physical listening, direct image comparis
 
 ## Next authorization
 
-Review the isolated Phase 1.5 branch and decide whether to retain the direct local strategy. Phase 1.75 needs separate explicit authorization and an owner-supplied read-only methodology brief. Phase 2 needs validated parity and an owner-supplied dated, verified snapshot. Phase 2.5 needs the personalized MVP and the owner's five-session evaluation and readiness decision. Phase 3 needs demonstrated usefulness and further authorization. No later phase has started.
+Phase 1.75 needs separate explicit authorization and an owner-supplied read-only methodology brief. Phase 2 needs validated parity and an owner-supplied dated, verified snapshot. Phase 2.5 needs the personalized MVP and the owner's five-session evaluation and readiness decision. Phase 3 needs demonstrated usefulness and further authorization. No later phase has started.
