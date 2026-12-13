@@ -14,6 +14,13 @@ Use bounded commands and tests. Change approach after a failed attempt, reassess
 
 Keep `main` stable. Use focused feature branches for substantial work and descriptive commits and tags for verified milestones. Before each authorized push, review the exact files and reachable history for secrets, private instructions, personal paths, real study data and unapproved assets. Keep snapshots, personal preferences, personal references, credentials and browser state outside version control. Verify the approved personal account and repository ownership. Publish only approved, sanitized and verified work. Never force-push.
 
+### Phase branch workflow
+
+1. After a phase is explicitly authorized, start a focused `feature/<name>` branch from up-to-date `main`. Push the branch to `origin` with upstream tracking at the start, subject to the publication safeguards above.
+2. Develop and test on the feature branch. Commit verified changes and push reviewed checkpoints to the same branch. Report the GitHub branch link, verification results and remaining limitations for owner review.
+3. Wait for the owner's explicit merge approval. Merge the approved work into `main`, tag the accepted milestone and push the updated `main` and milestone tag. Keep the GitHub feature branch unless the owner requests its removal.
+4. Verify each pushed branch and tag against its remote Git ID. Report any difference. A tag preserves a checkpoint and does not replace the feature branch.
+
 ## Phase 1.5 provider boundaries
 
 Use only the authorized personal local SIWC flow in the optional loopback bridge. Keep the default app local. Preserve OS-protected credentials outside the repository, browser pairing, origin checks, separate plan permission and explicit credit safeguards. Never log OAuth URLs, tokens, headers, profile state or private requests. Never use a coding session or payment fallback. Use simulated providers in automated tests. Live requests require owner authorization, verified credit controls and synthetic inputs only. Require a completed stream and validated proposal. Keep tutoring outside unanswered assessments and all learning writes. See [Phase 1.5 evidence](docs/PHASE_1_5.md) before changing provider behavior.

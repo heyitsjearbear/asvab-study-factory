@@ -1,6 +1,6 @@
 # Current state
 
-**December 12, 2026 · Phase 1.5 merged into local `main` from `feature/ai-integration`.** [Report and acceptance matrix](PHASE_1_5.md) · [Local tutor launch](../README.md#optional-chatgpt-tutor) · [Architecture](ARCHITECTURE.md). The optional local bridge at `7e57570` demonstrated Plus plan consent, discovery and seven validated synthetic completions across five subjects, including a live guided lesson and follow-up in Chrome. Suitable with documented limitations. Recheck credit controls and enable for each server run. No push, deployment, import or later phase.
+**December 12, 2026 · Phase 1.5 merged into `main` from `feature/ai-integration`.** [Report and acceptance matrix](PHASE_1_5.md) · [Local tutor launch](../README.md#optional-chatgpt-tutor) · [Architecture](ARCHITECTURE.md). The optional local bridge at `7e57570` demonstrated Plus plan consent, discovery and seven validated synthetic completions across five subjects, including a live guided lesson and follow-up in Chrome. Suitable with documented limitations. Recheck credit controls and enable for each server run. The GitHub feature branch preserves the merged checkpoint at `6e877e3`. Both milestone tags are on GitHub. Follow the [phase branch workflow](../AGENTS.md#phase-branch-workflow) for future phases. No deployment, import or later phase.
 
 ## Accepted Phase 1 baseline
 
