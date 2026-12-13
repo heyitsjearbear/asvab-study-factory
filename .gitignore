@@ -1,0 +1,23 @@
+node_modules/
+dist/
+output/
+test-results/
+playwright-report/
+.playwright-cli/
+.env*
+.DS_Store
+*.log
+
+# Keep local study data, credentials, browser sessions and personal references outside the repository.
+/local-data/
+/private/
+/snapshots/
+/imports/
+/exports/
+/personal-references/
+/browser-profiles/
+/playwright/.auth/
+*.sqlite
+*.sqlite3
+*.pem
+*.key

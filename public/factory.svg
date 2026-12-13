@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 65">
+<defs>
+<linearGradient id="a" x2="0.3" y2="1"><stop stop-color="#ffeb9d"/><stop offset="1" stop-color="#ffb548"/></linearGradient>
+<g id="cube" stroke="#201827" stroke-width="2.25" stroke-linejoin="round">
+<path d="M0 9 15 1 30 9 15 17Z" fill="url(#a)"/><path d="M0 9 15 17V34L0 26Z" fill="#ff9b40"/><path d="M15 17 30 9V26L15 34Z" fill="#d26037"/>
+<path d="m3 13 9 5" stroke="#ffd28a" stroke-linecap="round" stroke-width="1.6"/>
+</g></defs>
+<use href="#cube" x="17" y="0"/><use href="#cube" x="1" y="26"/><use href="#cube" x="33" y="26"/>
+<path d="m40 43 1.8 3.7L45 49l-3.2.5L40 52l-1.5-3.6-3-2.4 3-.3Z" fill="#fff4bf"/>
+</svg>
